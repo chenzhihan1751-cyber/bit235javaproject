@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categories')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap">
+    <div class="page-head">
+        <h1>Categories</h1>
+        <p class="page-lead">Articles are grouped by topic. Pick one to see what is inside.</p>
+    </div>
+
+    <div class="card-grid" th:if="${!categories.isEmpty()}">
+        <article class="card" th:each="category : ${categories}">
+            <h2>
+                <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">Category</a>
+            </h2>
+            <p class="summary" th:text="${category.description}">Description</p>
+            <p class="count">
+                <span th:text="${category.articleCount}">0</span>
+                <span th:text="${category.articleCount == 1} ? 'article' : 'articles'">articles</span>
+            </p>
+        </article>
+    </div>
+
+    <p class="empty-state" th:if="${categories.isEmpty()}">No categories have been created yet.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

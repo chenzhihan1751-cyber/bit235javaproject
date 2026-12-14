@@ -1,0 +1,628 @@
+/* ---------------------------------------------------------------------------
+   Campus Wiki stylesheet
+   BIT235 Assessment 2 Part B - Chen Zhihan (S1580887)
+
+   1. Design tokens
+   2. Base elements
+   3. Header and navigation
+   4. Page sections and cards
+   5. Article layout
+   6. Forms
+   7. Tables and admin screens
+   8. Footer
+   9. Small screens
+   --------------------------------------------------------------------------- */
+
+/* 1. Design tokens ------------------------------------------------------- */
+:root {
+    --ink: #17222b;
+    --ink-soft: #4a5a66;
+    --paper: #f6f4ef;
+    --surface: #ffffff;
+    --line: #dcd6ca;
+    --accent: #1f6f5c;
+    --accent-dark: #164f42;
+    --danger: #ad3a2f;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(23, 34, 43, 0.06), 0 8px 24px rgba(23, 34, 43, 0.06);
+}
+
+/* 2. Base elements ------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.25;
+    margin: 0 0 0.4em;
+}
+
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1em; }
+
+a {
+    color: var(--accent-dark);
+    text-decoration: none;
+}
+
+a:hover,
+a:focus {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 3px solid rgba(31, 111, 92, 0.35);
+    outline-offset: 2px;
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.wrap.narrow {
+    max-width: 720px;
+}
+
+.muted { color: var(--ink-soft); }
+
+main {
+    flex: 1 0 auto;
+    padding: 36px 0 64px;
+}
+
+/* 3. Header and navigation ----------------------------------------------- */
+.site-header {
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 4px solid var(--accent);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 68px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--paper);
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.brand:hover { text-decoration: none; }
+
+.brand-logo {
+    width: 34px;
+    height: 34px;
+    display: block;
+}
+
+.main-nav {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #d9e2e0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.session-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: #c8d5d2;
+}
+
+.session-name { white-space: nowrap; }
+
+.inline-form { margin: 0; }
+
+.link-button {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #e8efed;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.link-button:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* 4. Page sections and cards -------------------------------------------- */
+.hero {
+    padding: 28px 0 8px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    max-width: 18ch;
+}
+
+.hero-text {
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+}
+
+.page-head {
+    padding: 8px 0 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+}
+
+.page-head-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.page-lead {
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 70ch;
+}
+
+.section { margin-top: 40px; }
+
+.section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.card h2,
+.card h3 { margin-bottom: 8px; }
+
+.card .summary {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    flex: 1 0 auto;
+}
+
+.read-more {
+    font-weight: 600;
+    font-size: 0.92rem;
+    align-self: flex-start;
+}
+
+.summary { color: var(--ink-soft); }
+
+.count {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0;
+}
+
+.empty-state {
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    color: var(--ink-soft);
+}
+
+/* 5. Article layout ----------------------------------------------------- */
+.article-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.article-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.article-row h2,
+.article-row h3 { margin-bottom: 6px; }
+
+.article-row .summary { margin: 0; font-size: 0.95rem; }
+
+.article-body {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px;
+    box-shadow: var(--shadow);
+}
+
+.byline {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.prose {
+    font-size: 1.05rem;
+    white-space: pre-line;
+    max-width: 70ch;
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+}
+
+.text-link { font-weight: 600; font-size: 0.92rem; }
+
+/* 6. Forms -------------------------------------------------------------- */
+.stack-form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    display: grid;
+    gap: 20px;
+    box-shadow: var(--shadow);
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c9c2b5;
+    border-radius: 8px;
+    background: #fffdf9;
+    color: var(--ink);
+    font: inherit;
+}
+
+textarea { resize: vertical; }
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(31, 111, 92, 0.15);
+}
+
+.field-hint {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    margin: 0;
+}
+
+.field-error {
+    font-size: 0.85rem;
+    color: var(--danger);
+    margin: 0;
+    font-weight: 600;
+}
+
+.button {
+    display: inline-block;
+    background: var(--accent);
+    color: #ffffff;
+    border: 1px solid var(--accent);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover,
+.button:focus {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    text-decoration: none;
+}
+
+.button-secondary {
+    background: transparent;
+    color: var(--ink);
+    border-color: #c9c2b5;
+}
+
+.button-secondary:hover {
+    background: #efece5;
+    color: var(--ink);
+}
+
+.button-danger {
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+.button-danger:hover {
+    background: #8c2c23;
+    border-color: #8c2c23;
+}
+
+.action-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.form-error {
+    background: #fbeceb;
+    border: 1px solid #e6c3bf;
+    color: #7d2a21;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.notice,
+.flash {
+    background: #e8f2ee;
+    border: 1px solid #b9d6cc;
+    color: #17564a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+}
+
+.hint {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-top: 20px;
+}
+
+.hint code {
+    background: #eae5da;
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.danger-box {
+    background: #fbeceb;
+    border: 1px solid #e6c3bf;
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.danger-title {
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 4px 0 12px;
+}
+
+/* 7. Tables and admin screens ------------------------------------------ */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.stat-number {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-size: 0.94rem;
+}
+
+.data-table th,
+.data-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid #ece7dd;
+    vertical-align: middle;
+}
+
+.data-table thead th {
+    background: #efece5;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+}
+
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+.data-table tbody tr:hover { background: #fbf9f4; }
+
+.actions-col {
+    white-space: nowrap;
+    text-align: right;
+}
+
+.small-button {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #c9c2b5;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: #fffdf9;
+}
+
+.small-button:hover {
+    background: #efece5;
+    text-decoration: none;
+}
+
+.small-button-danger {
+    color: var(--danger);
+    border-color: #d9b3ae;
+}
+
+.small-button-danger:hover { background: #fbeceb; }
+
+.two-column {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.plain-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.plain-list li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* 8. Footer ------------------------------------------------------------- */
+.site-footer {
+    background: var(--ink);
+    color: #c8d5d2;
+    padding: 24px 0;
+    font-size: 0.88rem;
+}
+
+.site-footer p { margin: 0 0 4px; }
+
+.web-master { color: #ffffff; }
+
+.footer-note { color: #93a5a1; }
+
+/* 9. Small screens ------------------------------------------------------ */
+@media (max-width: 720px) {
+    .header-inner { padding: 10px 0; gap: 12px; }
+
+    .main-nav { margin-left: 0; width: 100%; }
+
+    .hero h1 { font-size: 1.9rem; }
+
+    .article-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .two-column { grid-template-columns: 1fr; }
+
+    .article-body { padding: 22px; }
+
+    .data-table { display: block; overflow-x: auto; }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Login')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap narrow">
+    <div class="page-head">
+        <h1>Admin sign in</h1>
+        <p class="page-lead">The admin console is only available to a signed-in administrator.</p>
+    </div>
+
+    <p class="notice" th:if="${infoMessage}" th:text="${infoMessage}">Please sign in.</p>
+    <p class="form-error" th:if="${errorMessage}" th:text="${errorMessage}">Invalid username or password.</p>
+
+    <form class="stack-form" th:action="@{/admin/login}" method="post">
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required maxlength="50"
+                   autocomplete="username" th:value="${username}">
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required maxlength="100"
+                   autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="button">Sign in</button>
+    </form>
+
+    <p class="hint">
+        Marker access: username <code>1</code>, password <code>1</code>. This test account is
+        required by the brief and would be removed before a real deployment.
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

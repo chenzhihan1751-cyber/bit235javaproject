@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage Categories')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap">
+    <div class="page-head">
+        <h1>Manage categories</h1>
+        <p class="page-lead">A category groups articles. Every article belongs to exactly one.</p>
+    </div>
+
+    <p class="flash" th:if="${param.created}">Category created.</p>
+    <p class="form-error" th:if="${errorMessage}" th:text="${errorMessage}">Please check the form.</p>
+
+    <div class="two-column">
+        <section>
+            <h2>New category</h2>
+            <form id="category-form" class="stack-form" th:object="${form}" method="post"
+                  th:action="@{/admin/categories}">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" th:field="*{name}" required
+                           minlength="3" maxlength="60" pattern="[^<>]{3,60}"
+                           placeholder="For example: Databases">
+                    <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('name')}"
+                       th:text="${fieldErrors['name']}">Name error</p>
+                </div>
+
+                <div class="field">
+                    <label for="description">Description</label>
+                    <textarea id="description" th:field="*{description}" rows="3"
+                              maxlength="255" placeholder="What belongs in this category?"></textarea>
+                    <p class="field-error"
+                       th:if="${fieldErrors != null and fieldErrors.containsKey('description')}"
+                       th:text="${fieldErrors['description']}">Description error</p>
+                </div>
+
+                <div class="action-row">
+                    <button type="submit" class="button">Create category</button>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <h2>Existing categories</h2>
+            <ul class="plain-list">
+                <li th:each="category : ${categories}">
+                    <a th:href="@{/categories/{id}(id=${category.id})}" th:text="${category.name}">Name</a>
+                    <span class="muted"
+                          th:text="'(' + ${category.articleCount} + ')'">(0)</span>
+                </li>
+            </ul>
+            <p class="empty-state" th:if="${categories.isEmpty()}">No categories yet.</p>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/admin-validation.js}"></script>
+</body>
+</html>

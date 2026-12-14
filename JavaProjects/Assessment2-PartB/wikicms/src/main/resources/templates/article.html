@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap">
+    <article class="article-body">
+        <!-- The category name is a link to every article in that category. -->
+        <p class="eyebrow">
+            Category:
+            <a th:href="@{/categories/{id}(id=${article.category.id})}"
+               th:text="${article.category.name}">Category name</a>
+        </p>
+
+        <h1 th:text="${article.title}">Article title</h1>
+
+        <p class="byline">
+            Written by <span th:text="${article.authorName}">author</span>
+            &middot; <span th:text="${#temporals.format(article.createdAt, 'd MMM yyyy')}">date</span>
+        </p>
+
+        <!-- th:text escapes HTML, so a body that contains script tags is shown
+             as text instead of being executed by the browser. -->
+        <div class="prose" th:text="${article.content}">Article body.</div>
+
+        <p class="back-link"><a th:href="@{/articles}">&larr; All articles</a></p>
+    </article>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

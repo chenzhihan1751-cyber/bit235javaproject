@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Shared pieces of every page: the document head, the navigation bar and the
+  footer. Pages pull these in with th:replace, so the menu and the web master
+  line are written once instead of being copied into ten templates.
+-->
+<head th:fragment="head(pageTitle)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle} + ' | Campus Wiki'">Campus Wiki</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/wiki-logo.svg}">
+    <link rel="stylesheet" th:href="@{/css/wiki.css}">
+</head>
+<body>
+
+<!-- Navigation bar. The Admin link changes once an admin is signed in. -->
+<header th:fragment="navbar" class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" th:href="@{/}">
+            <img class="brand-logo" th:src="@{/images/wiki-logo.svg}" alt="Campus Wiki logo">
+            <span>Campus Wiki</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/articles}">Articles</a>
+            <a th:href="@{/categories}">Categories</a>
+            <a th:if="${currentAdminName == null}" th:href="@{/admin/login}">Admin</a>
+            <a th:if="${currentAdminName != null}" th:href="@{/admin}">Admin console</a>
+        </nav>
+
+        <div class="session-box" th:if="${currentAdminName != null}">
+            <span class="session-name" th:text="'Signed in: ' + ${currentAdminName}">Signed in</span>
+            <form th:action="@{/admin/logout}" method="post" class="inline-form">
+                <button type="submit" class="link-button">Log out</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<!-- Footer with the web master name, required on every page. -->
+<footer th:fragment="footer" class="site-footer">
+    <div class="wrap">
+        <p class="web-master">Wiki web master: <strong>Chen Zhihan</strong> (S1580887)</p>
+        <p class="footer-note">BIT235 Object Oriented Programming &middot; Assessment 2 Part B</p>
+    </div>
+</footer>
+
+</body>
+</html>

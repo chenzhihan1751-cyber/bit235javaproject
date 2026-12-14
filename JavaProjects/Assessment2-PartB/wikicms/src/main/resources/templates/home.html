@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap">
+    <section class="hero">
+        <p class="eyebrow">Student knowledge base</p>
+        <h1>Notes worth keeping</h1>
+        <p class="hero-text">
+            Short articles about Java, Spring Boot and the study habits that keep the weekly
+            labs moving. Anyone can read; only the administrator can write.
+        </p>
+    </section>
+
+    <section class="section">
+        <div class="section-head">
+            <h2>Recent articles</h2>
+            <a class="text-link" th:href="@{/articles}">View all articles</a>
+        </div>
+
+        <div class="card-grid" th:if="${!articles.isEmpty()}">
+            <article class="card" th:each="article : ${articles}">
+                <p class="eyebrow" th:text="${article.category.name}">Category</p>
+                <h3>
+                    <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+                </h3>
+                <p class="summary" th:text="${article.summary}">Preview text of the article.</p>
+                <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more</a>
+            </article>
+        </div>
+
+        <p class="empty-state" th:if="${articles.isEmpty()}">
+            No articles yet. Sign in and create the first one.
+        </p>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Maven build output
+target/
+
+# H2 database files - recreated and seeded automatically on the first run
+data/
+
+# editor and OS noise
+.vscode/
+*.log
+.DS_Store

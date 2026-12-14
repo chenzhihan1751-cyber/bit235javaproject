@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Not found')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap narrow">
+    <div class="page-head">
+        <h1>Page not found</h1>
+        <p class="page-lead" th:text="${message}">That page does not exist.</p>
+    </div>
+    <p><a class="button" th:href="@{/}">Back to the home page</a></p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

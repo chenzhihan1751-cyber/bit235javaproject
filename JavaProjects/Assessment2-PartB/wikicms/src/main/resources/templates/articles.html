@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Articles')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap">
+    <div class="page-head">
+        <h1>All articles</h1>
+        <p class="page-lead">Every article in the wiki, newest first.</p>
+    </div>
+
+    <ul class="article-list" th:if="${!articles.isEmpty()}">
+        <li class="article-row" th:each="article : ${articles}">
+            <div>
+                <p class="eyebrow" th:text="${article.category.name}">Category</p>
+                <h2>
+                    <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+                </h2>
+                <p class="summary" th:text="${article.summary}">Preview text.</p>
+            </div>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more</a>
+        </li>
+    </ul>
+
+    <p class="empty-state" th:if="${articles.isEmpty()}">There are no articles yet.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

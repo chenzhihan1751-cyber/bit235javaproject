@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap">
+    <p class="breadcrumb"><a th:href="@{/categories}">&larr; All categories</a></p>
+
+    <div class="page-head">
+        <h1 th:text="${category.name}">Category name</h1>
+        <p class="page-lead" th:text="${category.description}">Category description</p>
+    </div>
+
+    <ul class="article-list" th:if="${!articles.isEmpty()}">
+        <li class="article-row" th:each="article : ${articles}">
+            <div>
+                <h2>
+                    <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Article title</a>
+                </h2>
+                <p class="summary" th:text="${article.summary}">Preview text.</p>
+            </div>
+            <a class="read-more" th:href="@{/articles/{id}(id=${article.id})}">Read more</a>
+        </li>
+    </ul>
+
+    <p class="empty-state" th:if="${articles.isEmpty()}">
+        This category has no articles yet.
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

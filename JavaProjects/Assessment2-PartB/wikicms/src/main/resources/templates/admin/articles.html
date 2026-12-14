@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage Articles')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap">
+    <div class="page-head page-head-row">
+        <div>
+            <h1>Manage articles</h1>
+            <p class="page-lead">Create, edit and delete the articles in the wiki.</p>
+        </div>
+        <a class="button" th:href="@{/admin/articles/new}">New article</a>
+    </div>
+
+    <!-- Messages passed back through the URL after a redirect. -->
+    <p class="flash" th:if="${param.signedIn}">Signed in. You can now manage content.</p>
+    <p class="flash" th:if="${param.created}">Article created.</p>
+    <p class="flash" th:if="${param.updated}">Article updated.</p>
+    <p class="flash" th:if="${param.deleted}">Article deleted.</p>
+
+    <table class="data-table" th:if="${!articles.isEmpty()}">
+        <thead>
+        <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Category</th>
+            <th scope="col">Author</th>
+            <th scope="col">Created</th>
+            <th scope="col" class="actions-col">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="article : ${articles}">
+            <td>
+                <a th:href="@{/articles/{id}(id=${article.id})}" th:text="${article.title}">Title</a>
+            </td>
+            <td th:text="${article.category.name}">Category</td>
+            <td th:text="${article.authorName}">Author</td>
+            <td th:text="${#temporals.format(article.createdAt, 'd MMM yyyy')}">Date</td>
+            <td class="actions-col">
+                <a class="small-button" th:href="@{/admin/articles/{id}/edit(id=${article.id})}">Edit</a>
+                <a class="small-button small-button-danger"
+                   th:href="@{/admin/articles/{id}/delete(id=${article.id})}">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="empty-state" th:if="${articles.isEmpty()}">
+        There are no articles yet. Create the first one.
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

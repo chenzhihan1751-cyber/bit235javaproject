@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${mode == 'create'} ? 'New Article' : 'Edit Article')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap narrow">
+    <p class="breadcrumb"><a th:href="@{/admin/articles}">&larr; Manage articles</a></p>
+
+    <div class="page-head">
+        <h1 th:text="${mode == 'create'} ? 'Create an article' : 'Edit article'">Create an article</h1>
+        <p class="page-lead">The title and body are checked in the browser and again on the server.</p>
+    </div>
+
+    <p class="form-error" th:if="${errorMessage}" th:text="${errorMessage}">Please check the form.</p>
+    <!-- Filled in by admin-validation.js before the form is submitted. -->
+    <p class="form-error" id="form-error" hidden></p>
+
+    <form id="article-form" class="stack-form" th:object="${form}" method="post"
+          th:action="${mode == 'create'} ? @{/admin/articles} : @{/admin/articles/{id}(id=${form.id})}">
+
+        <div class="field">
+            <label for="title">Title</label>
+            <!-- HTML validation: required, length limits and a pattern that keeps
+                 angle brackets out of the title. -->
+            <input type="text" id="title" th:field="*{title}" required
+                   minlength="5" maxlength="150" pattern="[^<>]{5,150}"
+                   placeholder="For example: Reading a Spring MVC request">
+            <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('title')}"
+               th:text="${fieldErrors['title']}">Title error</p>
+            <p class="field-hint">5 to 150 characters. Angle brackets are not allowed.</p>
+        </div>
+
+        <div class="field">
+            <label for="categoryId">Category</label>
+            <select id="categoryId" th:field="*{categoryId}" required>
+                <option value="">Choose a category</option>
+                <option th:each="category : ${categories}"
+                        th:value="${category.id}"
+                        th:text="${category.name}">Category</option>
+            </select>
+            <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('categoryId')}"
+               th:text="${fieldErrors['categoryId']}">Category error</p>
+        </div>
+
+        <div class="field">
+            <label for="content">Article body</label>
+            <textarea id="content" th:field="*{content}" rows="14" required minlength="20"
+                      maxlength="5000" placeholder="Write the article here."></textarea>
+            <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('content')}"
+               th:text="${fieldErrors['content']}">Body error</p>
+            <p class="field-hint">
+                At least 20 characters. <span id="content-count">0</span> / 5000
+            </p>
+        </div>
+
+        <div class="action-row">
+            <button type="submit" class="button"
+                    th:text="${mode == 'create'} ? 'Create article' : 'Save changes'">Save</button>
+            <a class="button button-secondary" th:href="@{/admin/articles}">Cancel</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/admin-validation.js}"></script>
+</body>
+</html>

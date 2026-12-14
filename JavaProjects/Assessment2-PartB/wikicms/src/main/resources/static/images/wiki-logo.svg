@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Campus Wiki logo">
+  <!-- Open book: two pages with a green spine. Drawn as plain shapes so the
+       image stays sharp at any size and needs no binary file. -->
+  <rect width="64" height="64" rx="14" fill="#1f6f5c"/>
+  <path d="M14 17h14c2.2 0 4 1.8 4 4v26c0-2.2-1.8-4-4-4H14z" fill="#f6f4ef"/>
+  <path d="M50 17H36c-2.2 0-4 1.8-4 4v26c0-2.2 1.8-4 4-4h14z" fill="#dcd6ca"/>
+  <path d="M32 23v24" stroke="#1f6f5c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M20 25h8M20 31h8M20 37h6" stroke="#9fb3ae" stroke-width="2" stroke-linecap="round"/>
+  <path d="M36 25h8M36 31h8M38 37h6" stroke="#a99f8c" stroke-width="2" stroke-linecap="round"/>
+</svg>
