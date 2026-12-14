@@ -18,6 +18,11 @@
         <p class="byline">
             Written by <span th:text="${article.authorName}">author</span>
             &middot; <span th:text="${#temporals.format(article.createdAt, 'd MMM yyyy')}">date</span>
+            <!-- Shown only when the article has been changed since it was created. -->
+            <span th:if="${article.edited}">
+                &middot; updated
+                <span th:text="${#temporals.format(article.updatedAt, 'd MMM yyyy')}">date</span>
+            </span>
         </p>
 
         <!-- th:text escapes HTML, so a body that contains script tags is shown

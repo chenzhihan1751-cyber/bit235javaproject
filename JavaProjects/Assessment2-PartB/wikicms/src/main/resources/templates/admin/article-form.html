@@ -21,10 +21,12 @@
 
         <div class="field">
             <label for="title">Title</label>
-            <!-- HTML validation: required, length limits and a pattern that keeps
-                 angle brackets out of the title. -->
+            <!-- HTML validation: required and a length ceiling. The five character
+                 minimum and the ban on angle brackets are enforced by
+                 admin-validation.js and again by the service, so both layers are
+                 visible in a demonstration. -->
             <input type="text" id="title" th:field="*{title}" required
-                   minlength="5" maxlength="150" pattern="[^<>]{5,150}"
+                   maxlength="150"
                    placeholder="For example: Reading a Spring MVC request">
             <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('title')}"
                th:text="${fieldErrors['title']}">Title error</p>

@@ -67,6 +67,9 @@ public class CategoryService {
             throw new FormValidationException("description",
                     "The description can be at most " + MAX_DESCRIPTION_LENGTH + " characters.");
         }
+        if (name.contains("<") || name.contains(">")) {
+            throw new FormValidationException("name", "The name cannot contain angle brackets.");
+        }
         if (categoryRepository.findByNameIgnoreCase(name).isPresent()) {
             throw new FormValidationException("name", "That category already exists.");
         }

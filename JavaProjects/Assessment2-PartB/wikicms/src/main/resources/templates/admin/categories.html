@@ -20,8 +20,11 @@
                   th:action="@{/admin/categories}">
                 <div class="field">
                     <label for="name">Name</label>
+                    <!-- required is HTML; the three character minimum and the ban
+                         on angle brackets are checked by admin-validation.js and
+                         by the service. -->
                     <input type="text" id="name" th:field="*{name}" required
-                           minlength="3" maxlength="60" pattern="[^<>]{3,60}"
+                           maxlength="60"
                            placeholder="For example: Databases">
                     <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('name')}"
                        th:text="${fieldErrors['name']}">Name error</p>

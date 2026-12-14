@@ -132,4 +132,16 @@ public class Article {
     public String getSummary() {
         return TextUtils.summarise(content, 140);
     }
+
+    /**
+     * True once the article has been changed after it was created.
+     *
+     * <p>The article page uses this to show an "updated" date only when there is
+     * one. The timestamps are set by the JPA lifecycle callbacks above, so a new
+     * article has the same value in both fields.</p>
+     */
+    @Transient
+    public boolean isEdited() {
+        return createdAt != null && updatedAt != null && updatedAt.isAfter(createdAt);
+    }
 }

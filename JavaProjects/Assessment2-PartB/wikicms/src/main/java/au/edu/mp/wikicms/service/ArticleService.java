@@ -133,6 +133,10 @@ public class ArticleService {
             errors.put("title", "The title needs at least " + MIN_TITLE_LENGTH + " characters.");
         } else if (title.length() > MAX_TITLE_LENGTH) {
             errors.put("title", "The title can be at most " + MAX_TITLE_LENGTH + " characters.");
+        } else if (title.contains("<") || title.contains(">")) {
+            // Angle brackets are refused here as well as in the browser, so a
+            // request built without a browser still cannot store markup in a title.
+            errors.put("title", "The title cannot contain angle brackets.");
         }
 
         String content = form.getContent() == null ? "" : form.getContent().trim();
