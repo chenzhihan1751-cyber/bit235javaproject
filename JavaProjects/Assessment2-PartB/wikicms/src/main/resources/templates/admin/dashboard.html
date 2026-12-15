@@ -7,7 +7,10 @@
 <main class="wrap">
     <div class="page-head">
         <h1>Admin console</h1>
-        <p class="page-lead">Everything in the wiki, and the tools to change it.</p>
+        <p class="page-lead">
+            Welcome, <span th:text="${currentAdminName}">admin</span>.
+            Everything in the wiki, and the tools to change it.
+        </p>
     </div>
 
     <div class="stat-grid">
@@ -25,6 +28,7 @@
         <a class="button" th:href="@{/admin/articles/new}">Create an article</a>
         <a class="button button-secondary" th:href="@{/admin/articles}">Manage articles</a>
         <a class="button button-secondary" th:href="@{/admin/categories}">Manage categories</a>
+        <a class="button button-secondary" th:href="@{/admin/accounts}">Manage accounts</a>
     </div>
 
     <section class="section">

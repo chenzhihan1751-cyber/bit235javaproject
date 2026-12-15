@@ -2,10 +2,13 @@ package au.edu.mp.wikicms.config;
 
 import au.edu.mp.wikicms.model.Article;
 import au.edu.mp.wikicms.model.Category;
+import au.edu.mp.wikicms.model.RegisterForm;
 import au.edu.mp.wikicms.repository.AdminRepository;
 import au.edu.mp.wikicms.repository.ArticleRepository;
 import au.edu.mp.wikicms.repository.CategoryRepository;
+import au.edu.mp.wikicms.repository.UserRepository;
 import au.edu.mp.wikicms.service.AdminService;
+import au.edu.mp.wikicms.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -31,22 +34,43 @@ public class DataSeeder implements CommandLineRunner {
     private final CategoryRepository categoryRepository;
     private final ArticleRepository articleRepository;
     private final AdminService adminService;
+    private final UserRepository userRepository;
+    private final UserService userService;
 
     public DataSeeder(AdminRepository adminRepository,
                       CategoryRepository categoryRepository,
                       ArticleRepository articleRepository,
-                      AdminService adminService) {
+                      AdminService adminService,
+                      UserRepository userRepository,
+                      UserService userService) {
         this.adminRepository = adminRepository;
         this.categoryRepository = categoryRepository;
         this.articleRepository = articleRepository;
         this.adminService = adminService;
+        this.userRepository = userRepository;
+        this.userService = userService;
     }
 
     @Override
     @Transactional
     public void run(String... args) {
         seedAdmins();
+        seedUsers();
         seedContent();
+    }
+
+    /** One reader account so the user login can be demonstrated straight away. */
+    private void seedUsers() {
+        if (userRepository.count() > 0) {
+            return;
+        }
+        RegisterForm form = new RegisterForm();
+        form.setUsername("reader");
+        form.setDisplayName("Reader");
+        form.setPassword("123456");
+        form.setConfirmPassword("123456");
+        userService.register(form);
+        log.info("Seeded user account: reader (password hashed with BCrypt).");
     }
 
     /** Two accounts: the student's own, and the 1/1 test account from the brief. */

@@ -26,13 +26,24 @@
             <a th:href="@{/}">Home</a>
             <a th:href="@{/articles}">Articles</a>
             <a th:href="@{/categories}">Categories</a>
+            <a th:if="${currentUserName == null}" th:href="@{/register}">Register</a>
+            <a th:if="${currentUserName == null}" th:href="@{/login}">Login</a>
+            <a th:if="${currentUserName != null}" th:href="@{/welcome}"
+               th:text="'Welcome, ' + ${currentUserName}">Welcome</a>
             <a th:if="${currentAdminName == null}" th:href="@{/admin/login}">Admin</a>
             <a th:if="${currentAdminName != null}" th:href="@{/admin}">Admin console</a>
         </nav>
 
-        <div class="session-box" th:if="${currentAdminName != null}">
-            <span class="session-name" th:text="'Signed in: ' + ${currentAdminName}">Signed in</span>
-            <form th:action="@{/admin/logout}" method="post" class="inline-form">
+        <div class="session-box" th:if="${currentAdminName != null or currentUserName != null}">
+            <span class="session-name" th:if="${currentUserName != null}"
+                  th:text="'User: ' + ${currentUserName}">User</span>
+            <span class="session-name" th:if="${currentAdminName != null}"
+                  th:text="'Admin: ' + ${currentAdminName}">Admin</span>
+            <form th:if="${currentUserName != null}" th:action="@{/logout}" method="post" class="inline-form">
+                <button type="submit" class="link-button">Log out</button>
+            </form>
+            <form th:if="${currentUserName == null and currentAdminName != null}"
+                  th:action="@{/admin/logout}" method="post" class="inline-form">
                 <button type="submit" class="link-button">Log out</button>
             </form>
         </div>

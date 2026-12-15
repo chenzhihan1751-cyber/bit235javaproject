@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap narrow">
+    <div class="page-head">
+        <h1>Create an account</h1>
+        <p class="page-lead">Readers can sign in and see their welcome page. Only an admin can change content.</p>
+    </div>
+
+    <p class="form-error" th:if="${errorMessage}" th:text="${errorMessage}">Please check the form.</p>
+    <p class="form-error" id="register-error" hidden></p>
+
+    <form id="register-form" class="stack-form" th:object="${form}" th:action="@{/register}" method="post">
+
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" th:field="*{username}" required
+                   minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}"
+                   placeholder="Letters, digits or underscore">
+            <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('username')}"
+               th:text="${fieldErrors['username']}">Username error</p>
+            <p class="field-hint">3 to 30 characters: letters, digits or underscore.</p>
+        </div>
+
+        <div class="field">
+            <label for="displayName">Display name</label>
+            <input type="text" id="displayName" th:field="*{displayName}" required maxlength="80"
+                   placeholder="For example: Zhihan">
+            <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('displayName')}"
+               th:text="${fieldErrors['displayName']}">Name error</p>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" th:field="*{password}" required minlength="6" maxlength="100"
+                   autocomplete="new-password">
+            <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('password')}"
+               th:text="${fieldErrors['password']}">Password error</p>
+        </div>
+
+        <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <input type="password" id="confirmPassword" th:field="*{confirmPassword}" required maxlength="100"
+                   autocomplete="new-password">
+            <p class="field-error" th:if="${fieldErrors != null and fieldErrors.containsKey('confirmPassword')}"
+               th:text="${fieldErrors['confirmPassword']}">Confirm error</p>
+            <p class="field-hint">Type the password again. The two must match.</p>
+        </div>
+
+        <div class="action-row">
+            <button type="submit" class="button">Register</button>
+            <a class="button button-secondary" th:href="@{/login}">I already have an account</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/register-validation.js}"></script>
+</body>
+</html>

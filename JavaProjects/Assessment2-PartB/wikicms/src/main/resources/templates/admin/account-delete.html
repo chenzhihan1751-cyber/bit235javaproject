@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Delete Admin Account')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap narrow">
+    <p class="breadcrumb"><a th:href="@{/admin/accounts}">&larr; Manage accounts</a></p>
+
+    <div class="page-head">
+        <h1>Delete admin account</h1>
+        <p class="page-lead">This admin will no longer be able to sign in.</p>
+    </div>
+
+    <div class="danger-box">
+        <p>You are about to delete the account:</p>
+        <p class="danger-title" th:text="${admin.username}">username</p>
+        <p class="muted">Display name: <span th:text="${admin.displayName}">name</span></p>
+    </div>
+
+    <form id="delete-account-form" class="action-row" method="post"
+          th:action="@{/admin/accounts/{id}/delete(id=${admin.id})}"
+          onsubmit="return confirm('Delete this admin account?');">
+        <button type="submit" class="button button-danger">Delete account</button>
+        <a class="button button-secondary" th:href="@{/admin/accounts}">Keep it</a>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

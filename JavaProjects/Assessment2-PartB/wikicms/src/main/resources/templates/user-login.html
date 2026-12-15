@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('User Login')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap narrow">
+    <div class="page-head">
+        <h1>User sign in</h1>
+        <p class="page-lead">Sign in to reach your welcome page.</p>
+    </div>
+
+    <p class="notice" th:if="${infoMessage}" th:text="${infoMessage}">Please sign in.</p>
+    <p class="form-error" th:if="${errorMessage}" th:text="${errorMessage}">Invalid username or password.</p>
+
+    <form class="stack-form" th:action="@{/login}" method="post">
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required maxlength="50"
+                   autocomplete="username" th:value="${username}">
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required maxlength="100"
+                   autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="button">Sign in</button>
+    </form>
+
+    <p class="hint">
+        No account yet? <a th:href="@{/register}">Register here</a>.
+        Seeded account: username <code>reader</code>, password <code>123456</code>.
+    </p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

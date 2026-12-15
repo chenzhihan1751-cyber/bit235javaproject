@@ -109,3 +109,30 @@ and the category `<option selected>`, and a save round-trip keeps the title.
 Click the buttons. Do not run `form.submit()` or `requestSubmit()` from the developer console:
 `requestSubmit()` runs the confirm box inside the same script call, and the page appears to freeze
 until the box is answered.
+
+---
+
+## Updated guide run — user accounts and admin account management (15 Dec 2026)
+
+Checked after adding User, Register, Welcome and the account screens.
+
+| Check | Result |
+|---|---|
+| GET /register returns the form | PASS |
+| POST /register creates a reader and redirects to /login?registered | PASS |
+| registering the same username again is refused by the service | PASS |
+| GET /welcome without a session redirects to /login?required | PASS |
+| reader login reader / 123456 lands on /welcome with the display name | PASS |
+| wrong reader password stays on the login page | PASS |
+| a newly registered reader (tester1) signs in and sees Welcome, Tester One | PASS |
+| a reader session cannot open /admin/accounts (redirected to admin login) | PASS |
+| admin 1 / 1 opens /admin/accounts | PASS |
+| adding admin account marker3 succeeds and the row appears | PASS |
+| deleting marker3 goes through the confirmation page and removes the row | PASS |
+| deleting your own admin account is refused with a message | PASS |
+| mvn test — 23 tests, 0 failures | PASS |
+
+Also re-checked the earlier flows (articles, categories, login redirect, 404)
+after the change — still pass.
+
+Updated guide screenshots are in doc/screenshots (01-user-login to 21-vscode-structure-templates).

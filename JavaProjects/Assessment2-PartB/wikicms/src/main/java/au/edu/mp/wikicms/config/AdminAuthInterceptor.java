@@ -7,15 +7,12 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 /**
- * Guards every page under /admin.
+ * Blocks /admin unless the session says somebody signed in.
  *
- * <p>Spring MVC runs this before the controller method. If the session does not
- * hold a signed-in admin the request is redirected to the login page, so an
- * admin URL cannot be opened just by typing it into the address bar.</p>
- *
- * <p>The session id travels in the JSESSIONID cookie. The browser sends it with
- * every request, which is how the server recognises the same admin across many
- * page loads - HTTP itself remembers nothing between requests.</p>
+ * <p>Runs before the controller, so an admin URL typed straight into the address
+ * bar never reaches a controller method. The browser sends the JSESSIONID
+ * cookie with every request, which is how the server knows it is the same admin
+ * on the next page.</p>
  */
 @Component
 public class AdminAuthInterceptor implements HandlerInterceptor {

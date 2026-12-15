@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage Accounts')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap">
+    <div class="page-head page-head-row">
+        <div>
+            <h1>Manage accounts</h1>
+            <p class="page-lead">
+                Admin accounts can sign in to this console. The account you are signed in with
+                cannot be deleted.
+            </p>
+        </div>
+        <a class="button" th:href="@{/admin/accounts/new}">Add admin account</a>
+    </div>
+
+    <p class="flash" th:if="${param.created}">Admin account created.</p>
+    <p class="flash" th:if="${param.deleted}">Admin account deleted.</p>
+    <p class="form-error" th:if="${errorMessage}" th:text="${errorMessage}">Error</p>
+
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th scope="col">Username</th>
+            <th scope="col">Display name</th>
+            <th scope="col" class="actions-col">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="admin : ${admins}">
+            <td>
+                <span th:text="${admin.username}">username</span>
+                <span th:if="${admin.username == signedInUsername}" class="muted">(you)</span>
+            </td>
+            <td th:text="${admin.displayName}">name</td>
+            <td class="actions-col">
+                <a th:if="${admin.username != signedInUsername}"
+                   class="small-button small-button-danger"
+                   th:href="@{/admin/accounts/{id}/delete(id=${admin.id})}">Delete</a>
+                <span th:if="${admin.username == signedInUsername}" class="muted">&mdash;</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

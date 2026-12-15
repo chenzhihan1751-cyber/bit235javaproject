@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Welcome')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="wrap narrow">
+    <section class="hero">
+        <p class="eyebrow">Signed in</p>
+        <h1>Welcome, <span th:text="${displayName}">Reader</span></h1>
+        <p class="hero-text">
+            You are signed in as <strong th:text="${username}">reader</strong>.
+            Have a look at the articles, or open a category to see what is in it.
+        </p>
+    </section>
+
+    <div class="action-row">
+        <a class="button" th:href="@{/articles}">Read the articles</a>
+        <a class="button button-secondary" th:href="@{/categories}">Browse categories</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -287,3 +287,87 @@ dependency injection · bean · starter · auto-configuration · foreign key.
 - 被要求现场改代码时，选第 5 节第 1 或第 2 条，改完刷新页面，改动立刻可见，最稳。
 - 万一跑不起来：关掉程序 → 删 `data` 文件夹 → 重开，数据会自动重建（两个账号、三个分类、六篇文章）。
 - 说不到的地方不要编。直接说"这部分我没做，如果做我会……"，比瞎讲得分高。
+
+---
+
+## 11. Updated guide — extra pages (user login, register, admin accounts)
+
+The updated guide adds these screens: User Login, User Welcome Page, Admin
+Login, Admin Welcome Page, Register, Managing Accounts, Admin Account
+Addition, Admin Account Deletion.
+
+**What was added**
+
+| Page | Route | Who | What it does |
+|---|---|---|---|
+| Register | `GET/POST /register` | anyone | `UserController.register` → `UserService.register` checks the fields, hashes the password with the same BCrypt bean, saves a `User` row in `users`. |
+| User Login | `GET/POST /login` | anyone | `UserService.authenticate` compares the password with the stored hash; on success writes `signedInUser` / `signedInUserName` into the session and redirects to `/welcome`. |
+| User Welcome | `GET /welcome` | signed-in reader | reads the session; without it redirects to `/login?required`. Shows the reader's display name. |
+| Admin Login | `GET/POST /admin/login` | admin | unchanged, still `AdminService.authenticate`. |
+| Admin Welcome | `GET /admin` | admin | the dashboard, now greets the signed-in admin. |
+| Managing Accounts | `GET /admin/accounts` | admin | `AdminService.listAll()` table of administrators. `(you)` marks the signed-in one. |
+| Account Addition | `GET/POST /admin/accounts/new` | admin | `AdminService.createAdmin` (same hashing as before) creates a new admin. |
+| Account Deletion | `GET/POST /admin/accounts/{id}/delete` | admin | confirmation page, then `AdminService.deleteAccount` deletes. |
+
+**Two session attributes, two roles.** `AdminAuthInterceptor` checks
+`signedInAdmin`; the reader pages check `signedInUser`. They live in the same
+`HttpSession` but are different keys, so being signed in as a reader does not
+open `/admin/**`. That is the line to say if asked "how do you stop a reader
+editing articles".
+
+**Why a separate `User` entity instead of reusing `Admin`?** A reader has no
+relationship to articles or categories; admins do not belong in a reader list on
+the welcome page. Two tables keeps the two roles apart in the data model too.
+
+**Guards on account deletion.** You cannot delete the account you are signed in
+with, and the last remaining admin cannot be removed. Both are checked in
+`AdminService.deleteAccount`, so a hand-made request is refused as well.
+
+**Live demo (about 90 seconds)**
+
+1. `/register` → fill the form → Register → lands on `/login` with "Account
+   created. Please sign in." Use a new username each time, e.g. `tester1`.
+2. Login as the new reader → `/welcome` greets by display name. Point at the
+   nav: "Welcome, Tester One". 
+3. Sign out. Open `/admin/login` in another tab and say why there are two login
+   pages: "admin accounts and reader accounts are separate; only the admin
+   session opens `/admin`."
+4. Admin `1 / 1` → Admin console → Manage accounts.
+5. Add admin account → `marker3` / a six-character password → confirm → back on
+   the list with "Admin account created."
+6. Click Delete on `marker3` → confirmation page → Delete account → confirm
+   dialog → "Admin account deleted."
+7. Point at the `(you)` row: "My own row has no Delete link; the service also
+   refuses it, so I cannot lock myself out."
+
+**Possible questions about the new pages**
+
+*Why does registering not sign the user in automatically?* It could; I chose
+register → redirect to login so the user types the password once more and sees
+the login page. That also makes the demo two clear steps.
+
+*Why are User and Admin passwords hashed with the same encoder?* `PasswordConfig`
+provides one `PasswordEncoder` bean, injected into both `AdminService` and
+`UserService`. BCrypt encodes the salt together with the hash.
+
+*How does `/welcome` know who is signed in?* The session attribute
+`signedInUser`; the browser only carries the `JSESSIONID` cookie.
+
+*What stops a reader from deleting an admin?* `/admin/**` goes through
+`AdminAuthInterceptor`, which looks for the admin session attribute. The reader
+session has a different attribute name.
+
+---
+
+## 12. Demo checklist for the updated screens
+
+- [ ] `/register` with a fresh username → "Account created. Please sign in."
+- [ ] `/login` as that user → `/welcome` says "Welcome, <display name>"
+- [ ] `/login` wrong password → stays on the page with "Invalid username or password."
+- [ ] `/welcome` while signed out → redirected to `/login?required`
+- [ ] `/admin/login` as `1 / 1` → dashboard greets "Welcome, Test Admin."
+- [ ] `/admin/accounts` shows admin accounts with `(you)` on your own row
+- [ ] add admin account `marker3` → "Admin account created." → row appears
+- [ ] delete `marker3` → confirmation page → confirm → "Admin account deleted."
+- [ ] own row has no Delete link; self-delete is refused
+
